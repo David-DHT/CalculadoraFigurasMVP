@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Activity_triangulo">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="20dp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Carpeta mipmap para agregar imagenes-->
+
+        <Button
+            android:id="@+id/btnRegreso"
+            android:layout_width="125dp"
+            android:layout_height="55dp"
+            android:layout_marginHorizontal="2dp"
+            android:onClick="principal"
+            android:text="Regresar"></Button>
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="TRIANGULO"
+            android:textAlignment="center"
+            android:textSize="20sp" />
+
+        <EditText
+            android:id="@+id/edtL1Triangulo"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:hint="Captura el lado 1"
+            android:textAlignment="center"
+            android:layout_marginTop="25dp"
+            android:textSize="20sp"
+            android:textStyle="italic"
+            />
+        <EditText
+            android:id="@+id/edtL2Triangulo"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:hint="Captura el lado 2"
+            android:textAlignment="center"
+            android:layout_marginTop="25dp"
+            android:textSize="20sp"
+            android:textStyle="italic"
+            />
+        <EditText
+            android:id="@+id/edtL3Triangulo"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:hint="Captura el lado 3"
+            android:textAlignment="center"
+            android:layout_marginTop="25dp"
+            android:textSize="20sp"
+            android:textStyle="italic"
+            />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="30dp">
+            <Button
+                android:id="@+id/btnAreaTriangulo"
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:text="Area"
+                android:layout_marginHorizontal="10dp"/>
+            <Button
+                android:id="@+id/btnPerimetroTriangulo"
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:text="Perimetro"
+                android:layout_marginHorizontal="10dp"/>
+            <Button
+                android:id="@+id/btnTipoTriangulo"
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:text="Tipo"
+                android:layout_marginHorizontal="10dp"/>
+
+        </LinearLayout >
+        <TextView
+            android:id="@+id/txvResultadoTriangulo"
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:hint="Resultado"
+            android:textAlignment="center"
+            android:layout_marginTop="25dp"
+            android:textSize="20sp"
+            android:textStyle="italic"
+            />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

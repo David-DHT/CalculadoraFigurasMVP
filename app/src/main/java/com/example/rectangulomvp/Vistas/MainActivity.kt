@@ -6,6 +6,8 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.view.View
+import android.widget.ArrayAdapter
+import android.widget.Spinner
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -30,29 +32,43 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
+
+        val spinner=findViewById<Spinner>(R.id.spnopcion)
+        val boton= findViewById<Button>(R.id.btnIr)
+
+        val opciones= arrayOf("Triangulo","Rectangulo","Circulo","Pentagono")
+        val adaptador= ArrayAdapter<String>(this,androidx.appcompat.R.layout.support_simple_spinner_dropdown_item,opciones)
+
+        spinner.adapter=adaptador
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-    }
 
-    fun siguiente(view:View){
-        val sig= Intent(this, ActivityRectangulo::class.java)
-    startActivity(sig)
-    }
-    fun triangulo(view:View){
-        val sig= Intent(this, Activity_triangulo::class.java)
-        startActivity(sig)
+        boton.setOnClickListener {
+            when(spinner.selectedItem.toString())
+            {
+                "Triangulo"->{
+                    val sig= Intent(this, Activity_triangulo::class.java)
+                    startActivity(sig)
+                }
+                "Rectangulo"->{
+                    val sig= Intent(this, ActivityRectangulo::class.java)
+                    startActivity(sig)
+                }
+                "Circulo"->{
+                    val sig = Intent(this, ActivityCirculo::class.java)
+                    startActivity(sig)
+                }
+                "Pentagono"->{
+                    val sig= Intent(this, ActivityPentagono::class.java)
+                    startActivity(sig)
+                }
+            }
 
-    }
-    fun pentagono(view:View){
-        val sig= Intent(this, ActivityPentagono::class.java)
-        startActivity(sig)
-    }
-    fun circulo(view:View){
-        val sig = Intent(this, ActivityCirculo::class.java)
-        startActivity(sig)
+        }
     }
 
 }
